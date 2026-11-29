@@ -1,0 +1,278 @@
+{
+  "homepage": "https://foundryvtt.com",
+  "sourceUrl": "https://github.com/foundryvtt/foundryvtt",
+  "releases": [
+    {
+      "version": "14.371.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.371"
+    },
+    {
+      "version": "14.370.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.370"
+    },
+    {
+      "version": "14.369.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.369"
+    },
+    {
+      "version": "14.368.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.368"
+    },
+    {
+      "version": "14.367.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.367"
+    },
+    {
+      "version": "14.366.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.366"
+    },
+    {
+      "version": "14.365.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.365"
+    },
+    {
+      "version": "14.364.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.364"
+    },
+    {
+      "version": "14.363.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.363"
+    },
+    {
+      "version": "14.362.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.362"
+    },
+    {
+      "version": "14.361.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.361"
+    },
+    {
+      "version": "14.360.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.360"
+    },
+    {
+      "version": "14.359.0",
+      "changelogUrl": "https://foundryvtt.com/releases/14.359"
+    },
+    {
+      "version": "13.351.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.351"
+    },
+    {
+      "version": "13.350.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.350"
+    },
+    {
+      "version": "13.348.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.348"
+    },
+    {
+      "version": "13.347.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.347"
+    },
+    {
+      "version": "13.346.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.346"
+    },
+    {
+      "version": "13.345.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.345"
+    },
+    {
+      "version": "13.344.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.344"
+    },
+    {
+      "version": "13.342.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.342"
+    },
+    {
+      "version": "13.341.0",
+      "changelogUrl": "https://foundryvtt.com/releases/13.341"
+    },
+    {
+      "version": "12.343.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.343"
+    },
+    {
+      "version": "12.331.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.331"
+    },
+    {
+      "version": "12.330.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.330"
+    },
+    {
+      "version": "12.329.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.329"
+    },
+    {
+      "version": "12.328.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.328"
+    },
+    {
+      "version": "12.327.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.327"
+    },
+    {
+      "version": "12.325.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.325"
+    },
+    {
+      "version": "12.324.0",
+      "changelogUrl": "https://foundryvtt.com/releases/12.324"
+    },
+    {
+      "version": "11.315.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.315"
+    },
+    {
+      "version": "11.314.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.314"
+    },
+    {
+      "version": "11.313.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.313"
+    },
+    {
+      "version": "11.311.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.311"
+    },
+    {
+      "version": "11.309.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.309"
+    },
+    {
+      "version": "11.308.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.308"
+    },
+    {
+      "version": "11.307.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.307"
+    },
+    {
+      "version": "11.306.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.306"
+    },
+    {
+      "version": "11.305.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.305"
+    },
+    {
+      "version": "11.304.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.304"
+    },
+    {
+      "version": "11.302.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.302"
+    },
+    {
+      "version": "11.301.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.301"
+    },
+    {
+      "version": "11.300.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.300"
+    },
+    {
+      "version": "11.299.0",
+      "changelogUrl": "https://foundryvtt.com/releases/11.299"
+    },
+    {
+      "version": "10.312.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.312"
+    },
+    {
+      "version": "10.303.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.303"
+    },
+    {
+      "version": "10.291.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.291"
+    },
+    {
+      "version": "10.290.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.290"
+    },
+    {
+      "version": "10.288.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.288"
+    },
+    {
+      "version": "10.287.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.287"
+    },
+    {
+      "version": "10.286.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.286"
+    },
+    {
+      "version": "10.285.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.285"
+    },
+    {
+      "version": "10.284.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.284"
+    },
+    {
+      "version": "10.283.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.283"
+    },
+    {
+      "version": "10.282.0",
+      "changelogUrl": "https://foundryvtt.com/releases/10.282"
+    },
+    {
+      "version": "9.280.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.280"
+    },
+    {
+      "version": "9.269.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.269"
+    },
+    {
+      "version": "9.268.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.268"
+    },
+    {
+      "version": "9.266.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.266"
+    },
+    {
+      "version": "9.255.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.255"
+    },
+    {
+      "version": "9.254.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.254"
+    },
+    {
+      "version": "9.251.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.251"
+    },
+    {
+      "version": "9.249.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.249"
+    },
+    {
+      "version": "9.245.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.245"
+    },
+    {
+      "version": "9.242.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.242"
+    },
+    {
+      "version": "9.241.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.241"
+    },
+    {
+      "version": "9.240.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.240"
+    },
+    {
+      "version": "9.238.0",
+      "changelogUrl": "https://foundryvtt.com/releases/9.238"
+    }
+  ]
+}
