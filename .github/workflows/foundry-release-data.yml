@@ -1,0 +1,103 @@
+---
+name: Foundry release data
+
+# Publishes the list of stable Foundry VTT releases as JSON on the
+# foundry-releases data branch, where the custom.foundryvtt datasource in
+# .github/renovate.json reads it.
+#
+# Foundry VTT has no machine-readable release feed, and the GitHub
+# milestones previously used as a proxy are closed by hand — often days
+# late or not at all (#1636).  The licensed download page lists every
+# downloadable build by release channel the moment it ships, so this
+# workflow logs in with the same account credentials the container build
+# uses and scrapes that page instead.
+#
+# Scheduled shortly before each Renovate run so the datasource reads
+# fresh data; a commit is pushed only when the release list changes.
+
+on: # yamllint disable-line rule:truthy
+  schedule:
+    - cron: 8 */6 * * * # 30 minutes before each Renovate run (38 */6)
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  DATA_BRANCH: foundry-releases
+  DATA_FILE: foundry-releases.json
+
+jobs:
+  publish:
+    name: Scrape and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # tag=v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            foundryvtt.com:443
+            github.com:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # tag=v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scrape stable releases
+        env:
+          FOUNDRY_PASSWORD: ${{ secrets.FOUNDRY_PASSWORD }}
+          FOUNDRY_USERNAME: ${{ secrets.FOUNDRY_USERNAME }}
+        run: >
+          python3 tools/scrape_foundry_releases.py
+          --output "${RUNNER_TEMP}/${DATA_FILE}"
+
+      - name: Publish to the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o nounset
+          publish_dir="${RUNNER_TEMP}/publish"
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          # Start from the existing data branch, or from scratch the
+          # first time this workflow ever runs.
+          git init --quiet --initial-branch="$DATA_BRANCH" "$publish_dir"
+          cd "$publish_dir"
+          if git fetch --quiet --depth=1 "$remote" "$DATA_BRANCH"; then
+            git reset --hard --quiet FETCH_HEAD
+          fi
+
+          cp "${RUNNER_TEMP}/${DATA_FILE}" "$DATA_FILE"
+          cat > README.md << 'EOF'
+          # Foundry VTT release data
+
+          Machine-written branch: the "Foundry release data" workflow
+          publishes `foundry-releases.json` here, and the
+          `custom.foundryvtt` Renovate datasource (`.github/renovate.json`
+          on `develop`) reads it to open version-bump pull requests.
+
+          Do not edit by hand; changes are overwritten on the next
+          scheduled run.
+          EOF
+
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Release data is unchanged."
+            exit 0
+          fi
+          newest=$(python3 -c "import json; print(json.load(open('$DATA_FILE'))['releases'][0]['version'])")
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet \
+              --message "chore: record Foundry VTT stable releases through v${newest}"
+          git push --quiet "$remote" "HEAD:refs/heads/${DATA_BRANCH}"
+          echo "Published release data through v${newest}."
