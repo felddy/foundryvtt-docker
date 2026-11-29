@@ -2,11 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "customDatasources": {
     "foundryvtt": {
-      "defaultRegistryUrlTemplate": "https://api.github.com/repos/foundryvtt/foundryvtt/milestones?state=closed&per_page=100&sort=due_on&direction=desc",
-      "format": "json",
-      "transformTemplates": [
-        "{ \"releases\": [$[state = \"closed\" and $contains(title, \"Stable\")].{ \"version\": $match(title, /- (\\d+\\.\\d+)$/).groups[0] & \".0\", \"releaseTimestamp\": updated_at, \"changelogUrl\": \"https://foundryvtt.com/releases/\" & $match(title, /- (\\d+\\.\\d+)$/).groups[0] }[version != \".0\"]], \"homepage\": \"https://foundryvtt.com\", \"sourceUrl\": \"https://github.com/foundryvtt/foundryvtt\" }"
-      ]
+      "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/felddy/foundryvtt-docker/refs/heads/foundry-releases/foundry-releases.json",
+      "format": "json"
     }
   },
   "customManagers": [
@@ -14,7 +11,7 @@
       "customType": "regex",
       "datasourceTemplate": "custom.foundryvtt",
       "depNameTemplate": "foundryvtt",
-      "description": "Track FoundryVTT stable releases via src/version.txt",
+      "description": "Track FoundryVTT stable releases via src/version.txt; the version list is scraped from foundryvtt.com to the foundry-releases data branch by the foundry-release-data workflow",
       "managerFilePatterns": [
         "/^src/version\\.txt$/"
       ],
