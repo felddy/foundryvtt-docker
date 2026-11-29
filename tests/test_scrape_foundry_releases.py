@@ -8,6 +8,7 @@ the foundryvtt.com licenses page; no network access is involved.
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 # Third-Party Libraries
 import pytest
@@ -16,6 +17,9 @@ MODULE_PATH = Path(__file__).parent.parent / "tools" / "scrape_foundry_releases.
 _spec = importlib.util.spec_from_file_location("scrape_foundry_releases", MODULE_PATH)
 assert _spec is not None and _spec.loader is not None
 scraper = importlib.util.module_from_spec(_spec)
+# Registration must precede execution: dataclasses resolves field types
+# through sys.modules[cls.__module__].
+sys.modules[_spec.name] = scraper
 _spec.loader.exec_module(scraper)
 
 # A trimmed licenses page: the recommended release repeats a stable entry,
