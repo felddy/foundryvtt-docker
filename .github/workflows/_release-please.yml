@@ -7,6 +7,13 @@ name: Release Please
 # upstream version, and container-only changes bump the patch level between
 # Foundry builds (versioning: always-bump-patch in the config). Releases
 # publish with RELEASE_PLEASE_TOKEN so the Build pipeline runs on them.
+#
+# Release-As only counts as a true commit-message footer, so the repository
+# squash setting must stay "commit messages"
+# (squash_merge_commit_message: COMMIT_MESSAGES). Composing the squash
+# message from the PR body buries the footer mid-message and release-please
+# ignores it, producing a release PR that would downgrade src/version.txt
+# (#1631).
 
 on: # yamllint disable-line rule:truthy
   push:
