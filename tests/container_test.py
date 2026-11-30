@@ -2,7 +2,11 @@
 """Tests for foundry container."""
 
 # Standard Python Libraries
+import json
 import os
+from pathlib import Path
+import shutil
+import tempfile
 import time
 
 # Third-Party Libraries
@@ -13,6 +17,49 @@ from .utils import LogTailer
 HEALTH_TIMEOUT = 180
 NO_LOG_TIMEOUT = 60
 READY_MESSAGE = "Server started and listening on port"
+
+
+@pytest.fixture
+def launcher_config_dir():
+    """Yield a disposable config directory inside the repository tree.
+
+    Docker VMs on development machines (colima, Docker Desktop) only share
+    paths under the user's home directory, so the bind mount source must
+    live in the repository rather than the system temp directory.
+    """
+    path = Path(tempfile.mkdtemp(prefix="launcher-config-", dir=Path.cwd()))
+    yield path
+    shutil.rmtree(path)
+
+
+@pytest.mark.slow
+def test_failed_generation_preserves_options(
+    docker_client, image_tag, launcher_config_dir
+):
+    """A malformed demo configuration leaves the last generated options intact."""
+
+    def launch(demo_config: str) -> int:
+        container = docker_client.containers.run(
+            image_tag,
+            ["--version"],
+            detach=True,
+            entrypoint="./launcher.sh",
+            environment={"FOUNDRY_DEMO_CONFIG": demo_config},
+            user=f"{os.getuid()}:{os.getgid()}",
+            volumes={str(launcher_config_dir): {"bind": "/data/Config", "mode": "rw"}},
+        )
+        try:
+            return container.wait()["StatusCode"]
+        finally:
+            container.remove(force=True)
+
+    assert launch('{"worldName":"example"}') == 0
+    options = launcher_config_dir / "options.json"
+    previous = options.read_bytes()
+    assert json.loads(previous)["demo"]["worldName"] == "example"
+
+    assert launch("{") == 1
+    assert options.read_bytes() == previous
 
 
 @pytest.mark.parametrize(

@@ -27,6 +27,12 @@ def _docker_client():
     return docker.from_env()
 
 
+@pytest.fixture(scope="session")
+def docker_client():
+    """Session Docker client for tests that run ad-hoc containers."""
+    return _docker_client()
+
+
 @pytest.fixture(autouse=True)
 def group_github_log_lines(request):
     """Group log lines when running in GitHub actions."""
