@@ -1,13 +1,42 @@
-"""Tests for proxy environment variable passthrough in src/launcher.sh."""
+"""Tests for configuration generation and environment passthrough in the launcher."""
 
 # Standard Python Libraries
+import json
+import os
 from pathlib import Path
 import re
 
 # Third-Party Libraries
+import docker
 import pytest
 
 LAUNCHER_SH = Path(__file__).parent.parent / "src" / "launcher.sh"
+
+
+def test_failed_generation_preserves_options(image_tag, tmp_path: Path) -> None:
+    """A malformed demo configuration leaves the last generated options intact."""
+    client = docker.from_env()
+
+    def launch(demo_config: str) -> None:
+        client.containers.run(
+            image_tag,
+            ["--version"],
+            entrypoint="./launcher.sh",
+            environment={"FOUNDRY_DEMO_CONFIG": demo_config},
+            volumes={str(tmp_path): {"bind": "/data/Config", "mode": "rw"}},
+            user=f"{os.getuid()}:{os.getgid()}",
+            remove=True,
+        )
+
+    launch('{"worldName":"example"}')
+    options = tmp_path / "options.json"
+    previous = options.read_bytes()
+    assert json.loads(previous)["demo"]["worldName"] == "example"
+
+    with pytest.raises(docker.errors.ContainerError) as error:
+        launch("{")
+    assert error.value.exit_status == 1
+    assert options.read_bytes() == previous
 
 
 def _launcher_passlist_regexes() -> list[str]:

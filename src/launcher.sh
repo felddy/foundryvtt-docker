@@ -25,7 +25,9 @@ if env_is_true CONTAINER_PRESERVE_CONFIG && [[ -f "${CONFIG_FILE}" ]]; then
 else
   # Update configuration file
   log "Generating options.json file."
-  ./set_options.js > "${CONFIG_FILE}"
+  # Finish generating the JSON before opening the existing file for writing.
+  options_json=$(./set_options.js)
+  printf '%s' "${options_json}" > "${CONFIG_FILE}"
 fi
 
 if env_is_true CONTAINER_PRESERVE_CONFIG && [[ -f "${ADMIN_KEY_FILE}" ]]; then
