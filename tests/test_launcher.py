@@ -2,7 +2,6 @@
 
 # Standard Python Libraries
 import json
-import os
 from pathlib import Path
 import re
 
@@ -16,6 +15,7 @@ LAUNCHER_SH = Path(__file__).parent.parent / "src" / "launcher.sh"
 def test_failed_generation_preserves_options(image_tag, tmp_path: Path) -> None:
     """A malformed demo configuration leaves the last generated options intact."""
     client = docker.from_env()
+    owner = tmp_path.stat()
 
     def launch(demo_config: str) -> None:
         client.containers.run(
@@ -24,7 +24,7 @@ def test_failed_generation_preserves_options(image_tag, tmp_path: Path) -> None:
             entrypoint="./launcher.sh",
             environment={"FOUNDRY_DEMO_CONFIG": demo_config},
             volumes={str(tmp_path): {"bind": "/data/Config", "mode": "rw"}},
-            user=f"{os.getuid()}:{os.getgid()}",
+            user=f"{owner.st_uid}:{owner.st_gid}",
             remove=True,
         )
 
