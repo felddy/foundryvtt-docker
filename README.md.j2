@@ -268,7 +268,8 @@ particularly useful.
 ## Server status ##
 
 Run `foundry-status` inside a running container to print one JSON object from
-Foundry's `/api/status` endpoint. With the example Compose service, run:
+Foundry's [`/api/status` endpoint](https://foundryvtt.com/releases/2.43).
+With the example Compose service, run:
 
 ```console
 docker compose exec -T foundry foundry-status
@@ -293,20 +294,19 @@ mode leaves standard output empty and reports errors on standard error.
 | 1 | A world is active and reports one or more connected users. |
 | 2 | The state is unknown. This includes Setup, an unreachable server, or a missing or invalid world ID or user count. |
 
-```sh
-status=0
-docker compose exec -T foundry foundry-status --idle || status=$?
-case "$status" in
-  0) echo "The world is empty." ;;
-  1) echo "Defer maintenance." ;;
-  *) echo "Could not confirm an empty world. Defer maintenance." >&2 ;;
-esac
-```
-
 The exit codes above belong to `foundry-status`. Docker can also return a
-nonzero status if it cannot run the command. Only proceed on code 0.
-The count describes the instant of the query. Before stopping a world for
-maintenance, prevent new connections and check again.
+nonzero status if it cannot run the command. The count describes the instant
+of the query. Before stopping a world, prevent new connections and run this
+check again in your maintenance script:
+
+```sh
+docker compose exec -T foundry foundry-status --idle || {
+  status=$?
+  echo "Deferring maintenance (exit code $status)." >&2
+  exit "$status"
+}
+# Continue maintenance here once the world is confirmed empty.
+```
 
 ## Foundry VTT CLI ##
 
