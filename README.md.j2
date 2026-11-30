@@ -265,6 +265,49 @@ particularly useful.
 | `config.json` | `foundry_service_key`   | Overrides `FOUNDRY_SERVICE_KEY` environment variable.   |
 | `config.json` | `foundry_username`      | Overrides `FOUNDRY_USERNAME` environment variable.      |
 
+## Server status ##
+
+Run `foundry-status` inside a running container to print one JSON object from
+Foundry's `/api/status` endpoint. With the example Compose service, run:
+
+```console
+docker compose exec -T foundry foundry-status
+```
+
+For a standalone container, use `docker exec <container_name> foundry-status`.
+The command uses the same local connection settings as the Docker health check,
+including the port, HTTPS, route prefix, and Unix socket. It works without a
+published port or administrator credentials. A successful query exits with
+code 0, including in Setup. A failed request, a five-second request timeout, or
+a response that cannot be read as one JSON object yields code 2.
+
+Foundry determines which fields appear in the JSON. For example, an empty
+world can report `"active": true`, `"world": "demo"`, and `"users": 0`.
+
+Use `--idle` when a script needs to know whether any users are connected. This
+mode leaves standard output empty and reports errors on standard error.
+
+| Exit code | Meaning |
+| --------- | ------- |
+| 0 | A world is active and reports zero connected users. |
+| 1 | A world is active and reports one or more connected users. |
+| 2 | The state is unknown. This includes Setup, an unreachable server, or a missing or invalid world ID or user count. |
+
+```sh
+status=0
+docker compose exec -T foundry foundry-status --idle || status=$?
+case "$status" in
+  0) echo "The world is empty." ;;
+  1) echo "Defer maintenance." ;;
+  *) echo "Could not confirm an empty world. Defer maintenance." >&2 ;;
+esac
+```
+
+The exit codes above belong to `foundry-status`. Docker can also return a
+nonzero status if it cannot run the command. Only proceed on code 0.
+The count describes the instant of the query. Before stopping a world for
+maintenance, prevent new connections and check again.
+
 ## Foundry VTT CLI ##
 
 The image bundles the official [Foundry VTT
