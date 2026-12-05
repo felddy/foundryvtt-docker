@@ -189,6 +189,15 @@ source .venv/bin/activate
 # prompting instead of waiting on stdin.
 mypy --install-types --non-interactive src/
 
+# Render the pre-commit config from the central lint base; the helper
+# writes a gitignored .pre-commit-config.yaml at the default path.
+helper="${XDG_CACHE_HOME:-$HOME/.cache}/felddy-lint/render-lint-config"
+mkdir -p "${helper%/*}"
+{ curl -fsSL -o "${helper}.tmp" \
+  https://raw.githubusercontent.com/felddy/reusable-workflows/v6/tools/render-lint-config \
+  && mv "${helper}.tmp" "${helper}"; } || rm -f "${helper}.tmp"
+bash "${helper}"
+
 # Install git pre-commit hooks now or later.
 pre-commit install ${INSTALL_HOOKS:+"--install-hooks"}
 

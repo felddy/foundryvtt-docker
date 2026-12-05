@@ -127,18 +127,6 @@
       ],
       "matchDepNames": [
         "felddy/reusable-workflows"
-      ],
-      "postUpgradeTasks": {
-        "commands": [
-          "sh lint-config-update"
-        ],
-        "executionMode": "branch",
-        "fileFilters": [
-          ".pre-commit-config.yaml"
-        ]
-      },
-      "prBodyNotes": [
-        "The generated `.pre-commit-config.yaml` was regenerated from the pinned central base as part of this update."
       ]
     },
     {
