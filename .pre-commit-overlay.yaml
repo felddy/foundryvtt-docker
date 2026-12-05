@@ -1,11 +1,11 @@
 # Repo-specific layer over the central pre-commit base in
 # felddy/reusable-workflows lint-config/pre-commit-base.yaml, taken at
-# the release pinned below. Renovate bumps the pin and runs
-# `sh lint-config-update` in the same PR to regenerate the merged
-# .pre-commit-config.yaml; the lint render check compares against the
-# pinned release, so central releases never stale this repository.
+# the release pinned below. CI merges the pair at run time
+# (common-lint.yml) honoring the pin; locally, setup-env renders the
+# merged result to a gitignored .pre-commit-config.yaml. Renovate bumps
+# the pin; nothing is regenerated, so the bump is a one-line PR.
 # renovate: datasource=github-releases depName=felddy/reusable-workflows
-# lint-base-version: v6.1.0
+# lint-base-version: v6.2.0
 ---
 repos:
   - repo: local

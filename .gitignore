@@ -5,6 +5,10 @@
 ## DirEnv ##
 .envrc
 
+## Lint ##
+# Rendered from the central base by setup-env; never committed.
+.pre-commit-config.yaml
+
 ## FoundryVTT ##
 cookiejar.json
 license.json
