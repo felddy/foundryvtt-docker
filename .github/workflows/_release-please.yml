@@ -28,6 +28,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: felddy/reusable-workflows/.github/workflows/release-please.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/release-please.yml@v7
     secrets:
       release-please-token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
