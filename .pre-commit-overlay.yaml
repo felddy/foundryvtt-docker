@@ -5,7 +5,7 @@
 # merged result to a gitignored .pre-commit-config.yaml. Renovate bumps
 # the pin; nothing is regenerated, so the bump is a one-line PR.
 # renovate: datasource=github-releases depName=felddy/reusable-workflows
-# lint-base-version: v6.2.1
+# lint-base-version: v7.0.0
 ---
 repos:
   - repo: local
