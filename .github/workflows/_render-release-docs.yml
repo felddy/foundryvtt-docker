@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   render:
-    uses: felddy/reusable-workflows/.github/workflows/render-docs.yml@v7
+    uses: felddy/reusable-workflows/.github/workflows/render-docs.yml@v8
     permissions:
       contents: write
     secrets: inherit
