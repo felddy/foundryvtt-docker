@@ -9,7 +9,7 @@
     "fetch-cookie": "^3.2.0",
     "node-fetch": "^3.3.2",
     "proxy-agent": "^8.0.3",
-    "tough-cookie-file-store": "^3.3.0",
+    "tough-cookie-file-store": "^4.0.0",
     "winston": "^3.19.0"
   },
   "description": "Utilities to help boot a FoundryVTT server.",
