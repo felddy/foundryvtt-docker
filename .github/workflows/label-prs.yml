@@ -12,7 +12,7 @@ permissions: {}
 
 jobs:
   label:
-    uses: felddy/reusable-workflows/.github/workflows/label-prs.yml@v7
+    uses: felddy/reusable-workflows/.github/workflows/label-prs.yml@v8
     permissions:
       contents: read
       pull-requests: write

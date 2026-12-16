@@ -19,7 +19,7 @@ permissions: {}
 
 jobs:
   labeler:
-    uses: felddy/reusable-workflows/.github/workflows/sync-labels.yml@v7
+    uses: felddy/reusable-workflows/.github/workflows/sync-labels.yml@v8
     permissions:
       contents: read
       issues: write
