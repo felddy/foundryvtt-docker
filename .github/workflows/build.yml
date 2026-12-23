@@ -111,6 +111,7 @@ jobs:
       private: ${{ matrix.private }}
       pass-build-secrets: ${{ matrix.pass-build-secrets }}
       scan-severity: ${{ matrix.scan-severity }}
+      vex-file: .github/openvex.json
       upload-scan-results: ${{ matrix.upload-scan-results }}
       build-args: |
         CONTAINER_VERSION=${{ needs.config.outputs.container_version }}
