@@ -1,0 +1,88 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/felddy/foundryvtt-docker/security/vex/cheerio-parsers-2026-12-23",
+  "author": "Mark Feldhousen",
+  "last_updated": "2026-12-23T18:29:07Z",
+  "statements": [
+    {
+      "impact_statement": "domutils 3.2.2 is a transitive dependency of cheerio 1.2.0 (via htmlparser2/css-select), used only to traverse HTML fetched over TLS from foundryvtt.com during license authentication and release downloads; the container never parses adversary-controllable input with it. The fixed domutils 4.1.0 cannot be adopted yet: no cheerio release supports the new dependency generation (cheerio-select still requires domutils 3 / css-select 5, and npm overrides break the selector engine at runtime - verified). Remove this statement once a cheerio release adopts the patched tree.",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "products": [
+        {
+          "@id": "pkg:oci/foundryvtt?repository_url=ghcr.io%2Ffelddy%2Ffoundryvtt",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/foundryvtt-preinstall?repository_url=ghcr.io%2Ffelddy%2Ffoundryvtt-preinstall",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2026-145164"
+      }
+    },
+    {
+      "impact_statement": "domutils 3.2.2 is a transitive dependency of cheerio 1.2.0 (via htmlparser2/css-select), used only to traverse HTML fetched over TLS from foundryvtt.com during license authentication and release downloads; the container never parses adversary-controllable input with it. The fixed domutils 4.1.0 cannot be adopted yet: no cheerio release supports the new dependency generation (cheerio-select still requires domutils 3 / css-select 5, and npm overrides break the selector engine at runtime - verified). Remove this statement once a cheerio release adopts the patched tree.",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "products": [
+        {
+          "@id": "pkg:oci/foundryvtt?repository_url=ghcr.io%2Ffelddy%2Ffoundryvtt",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/foundryvtt-preinstall?repository_url=ghcr.io%2Ffelddy%2Ffoundryvtt-preinstall",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2026-145165"
+      }
+    },
+    {
+      "impact_statement": "parse5 7.3.0 is a direct dependency of cheerio 1.2.0, used only to parse HTML fetched over TLS from foundryvtt.com during license authentication and release downloads; the container never parses adversary-controllable input with it. The fixed parse5 8.1.1 cannot be adopted yet: cheerio pins parse5 ^7 together with parse5-htmlparser2-tree-adapter ^7, and no cheerio release on the patched generation exists. Remove this statement once a cheerio release adopts the patched tree.",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "products": [
+        {
+          "@id": "pkg:oci/foundryvtt?repository_url=ghcr.io%2Ffelddy%2Ffoundryvtt",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/parse5@7.3.0"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:oci/foundryvtt-preinstall?repository_url=ghcr.io%2Ffelddy%2Ffoundryvtt-preinstall",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/parse5@7.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "vulnerability": {
+        "name": "CVE-2026-133245"
+      }
+    }
+  ],
+  "timestamp": "2026-12-23T18:29:07Z",
+  "version": 1
+}

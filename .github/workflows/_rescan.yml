@@ -30,6 +30,7 @@ jobs:
     with:
       image-name: felddy/foundryvtt
       tags: '["latest","edge"]'
+      vex-file: .github/openvex.json
 
   rescan-preinstall:
     name: Rescan Container Pre-Installed
