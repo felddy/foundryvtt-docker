@@ -18,7 +18,7 @@
     "@types/node": "^26.6.12",
     "@types/tough-cookie": "^4.0.5",
     "@types/tough-cookie-file-store": "^2.0.4",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "homepage": "https://github.com/felddy/foundryvtt-docker#readme",
   "keywords": [
