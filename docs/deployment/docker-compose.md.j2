@@ -118,6 +118,11 @@ inside the container.  See the [secrets] reference for every supported key.
 
 ## Updating ##
 
+Before recreating a container, check whether anyone is connected with
+`docker compose exec -T foundry foundry-status --idle`. The
+[server status guide](../../README.md#server-status) covers the exit codes
+and how to use them in maintenance scripts.
+
 The in-application "Update Software" tab is disabled in this image.  To move
 to a newer release, pull a fresh image and recreate the container:
 

@@ -153,12 +153,15 @@ COPY \
   src/download_lock.sh \
   src/entrypoint.sh \
   src/env_flag.sh \
+  src/foundry-status.sh \
   src/launcher.sh \
   src/lifecycle.sh \
   src/logging.sh \
   src/release_verify.sh \
+  src/request_status.sh \
   ./
 RUN mkdir -p resources /data \
+  && ln -s /home/node/foundry-status.sh /usr/local/bin/foundry-status \
   && chmod a+rx /home/node \
   && chmod a+rwx resources /data \
   && apt-get update && apt-get install -y \
