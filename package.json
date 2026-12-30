@@ -9,16 +9,16 @@
     "fetch-cookie": "^3.2.0",
     "node-fetch": "^3.3.2",
     "proxy-agent": "^8.0.3",
-    "tough-cookie-file-store": "^3.3.0",
+    "tough-cookie-file-store": "^4.0.0",
     "winston": "^3.19.0"
   },
   "description": "Utilities to help boot a FoundryVTT server.",
   "devDependencies": {
     "@types/docopt": "^0.6.37",
-    "@types/node": "^26.6.10",
+    "@types/node": "^26.6.12",
     "@types/tough-cookie": "^4.0.5",
     "@types/tough-cookie-file-store": "^2.0.4",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "homepage": "https://github.com/felddy/foundryvtt-docker#readme",
   "keywords": [

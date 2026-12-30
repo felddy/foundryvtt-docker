@@ -26,10 +26,11 @@ jobs:
       attestations: write
       artifact-metadata: write
       security-events: write
-    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v8
     with:
       image-name: felddy/foundryvtt
       tags: '["latest","edge"]'
+      vex-file: .github/openvex.json
 
   rescan-preinstall:
     name: Rescan Container Pre-Installed
@@ -40,7 +41,7 @@ jobs:
       attestations: write
       artifact-metadata: write
       security-events: write
-    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v6
+    uses: felddy/reusable-workflows/.github/workflows/container-rescan.yml@v8
     with:
       image-name: felddy/foundryvtt-preinstall
       tags: '["latest","edge"]'
